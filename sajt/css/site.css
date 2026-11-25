@@ -164,3 +164,4 @@ nav a.cta:hover{background:#2b2e32;color:#fff}
 @media (max-width:820px){.hero img{position:static;height:300px}.picwrap img{height:300px}}
 .brand{min-height:44px}
 .more{padding:10px 0;min-height:44px}
+.planimg{width:100%;max-width:616px;height:auto;display:block;border:1px solid var(--line);background:#fff}

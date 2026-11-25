@@ -27,7 +27,7 @@ Sök, gruppfilter och årsfilter byggs automatiskt från listan.
 
 ## Sidor som tillkommit
 - `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`), `boende.html` (Att bo här: förråd, grovsoprum, P-plats, trädgårdsgruppen). De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
-- `om.html` har orienteringsplanen som egen SVG-teckning (schematisk, utan Hemköp-logga). Den är märkt `FRÅGA CARL` tills den är godkänd.
+- `om.html` har orienteringsplanen som originalbild (`img/orienteringsplan.jpg`), med Hemköp-loggan kvar. Det är beställarens beslut, eftersom bilden ser ut så på deras nuvarande sida. Vem som ritat planen är okänt.
 - Dokumentgrupper: `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Övriga dokument`, `Nyhetsbrev`.
 - Foton ligger i `img/`. Rätten att publicera dem är inte bekräftad.
 
@@ -41,6 +41,5 @@ Alla finns samlade på `saknas.html`. Ta bort den sidan och länken i sidfoten f
 - **Medlemsdelen är inte låst.** Lösenordsrutan på `medlem.html` kontrollerar ingenting. Låsning måste göras på servern (lösenordsskydd för mappen eller sidan hos webbhotellet) innan riktiga medlemsdokument läggs ut. Lägg dem inte i ett öppet GitHub-repo.
 - Ta bort raden `<meta name="robots" content="noindex">` i varje sida när sajten ska synas i sökmotorer.
 - `sitemap.xml`: byt `DOMAN.SE` mot föreningens adress.
-- Orienteringsplanen får inte läggas ut med Hemköp-loggan. Se `FRÅGA CARL` på sidan Om föreningen.
 - Foton: lägg dem i `img/` och ersätt platshållarna när föreningen har rätt att publicera dem.
 - Sidorna fungerar utan inloggning mot tredje part. Anmälan till utskick (`utskick.html`) har inget system bakom sig.
