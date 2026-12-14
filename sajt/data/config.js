@@ -7,8 +7,8 @@ window.SITE = {
   felanmalan: {
     visa: true,
     tider: "vardagar kl. 08:00–16:00",
-    telefon: "FRÅGA CARL",
-    epost: "FRÅGA CARL",
-    jour: "FRÅGA CARL"
+    telefon: "076-94 18 727",
+    epost: "kontakt@sagenvagen.se",
+    jour: "076-94 18 727"
   }
 };

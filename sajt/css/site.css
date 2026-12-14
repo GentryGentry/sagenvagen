@@ -165,3 +165,4 @@ nav a.cta:hover{background:#2b2e32;color:#fff}
 .brand{min-height:44px}
 .more{padding:10px 0;min-height:44px}
 .planimg{width:100%;max-width:616px;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.photoflag{position:absolute;top:14px;right:14px;z-index:2;max-width:calc(100% - 28px)}

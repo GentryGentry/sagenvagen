@@ -71,12 +71,12 @@
   var dl=d.getElementById('dok-lista');
   if(dl&&window.DOKUMENT){
     var all=window.DOKUMENT,q=d.getElementById('dok-sok'),g=d.getElementById('dok-grupp'),y=d.getElementById('dok-ar'),cnt=d.getElementById('dok-antal');
-    var grupper=['Att vara medlem','Årsredovisningar','Stadgar','Övriga dokument','Nyhetsbrev'];
-    grupper.forEach(function(x){var o=el('option',null,x);o.value=x;g.appendChild(o)});
-    var ar=[];all.forEach(function(x){if(x.ar&&ar.indexOf(x.ar)<0)ar.push(x.ar)});ar.sort(function(a,b){return b-a});
-    ar.forEach(function(x){var o=el('option',null,x);o.value=x;y.appendChild(o)});
+    var grupper=(dl.getAttribute('data-grupper')||'Att vara medlem,Årsredovisningar,Stadgar,Övriga dokument,Nyhetsbrev').split(',');
+    if(g)grupper.forEach(function(x){var o=el('option',null,x);o.value=x;g.appendChild(o)});
+    var ar=[];all.forEach(function(x){if(x.ar&&grupper.indexOf(x.grupp)>-1&&ar.indexOf(x.ar)<0)ar.push(x.ar)});ar.sort(function(a,b){return b-a});
+    if(y)ar.forEach(function(x){var o=el('option',null,x);o.value=x;y.appendChild(o)});
     function rita(){
-      var t=(q.value||'').toLowerCase().trim(),gv=g.value,yv=y.value,n=0;dl.innerHTML='';
+      var t=((q&&q.value)||'').toLowerCase().trim(),gv=g?g.value:'',yv=y?y.value:'',n=0;dl.innerHTML='';
       grupper.forEach(function(gr){
         if(gv&&gv!==gr)return;
         var rader=all.filter(function(x){return x.grupp===gr&&(!yv||String(x.ar)===yv)&&(!t||(x.titel||'').toLowerCase().indexOf(t)>-1)});
@@ -90,11 +90,11 @@
           ul.appendChild(li)});
         sec.appendChild(ul);dl.appendChild(sec);
       });
-      cnt.textContent=n+(n===1?' dokument':' dokument')+(t||gv||yv?' matchar ditt val':' visas');
+      if(cnt)cnt.textContent=n+(n===1?' dokument':' dokument')+(t||gv||yv?' matchar ditt val':' visas');
       if(!n)dl.appendChild(el('p',null,'Inga dokument matchar. Prova färre sökord eller välj "Alla".'));
     }
-    [q,g,y].forEach(function(e){e.addEventListener('input',rita)});
-    d.getElementById('dok-rensa').addEventListener('click',function(){q.value='';g.value='';y.value='';rita();q.focus()});
+    [q,g,y].forEach(function(e){if(e)e.addEventListener('input',rita)});
+    var rb=d.getElementById('dok-rensa');if(rb&&q)rb.addEventListener('click',function(){q.value='';g.value='';y.value='';rita();q.focus()});
     rita();
   }
 

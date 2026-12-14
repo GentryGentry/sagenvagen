@@ -15,11 +15,12 @@ Statisk webbplats: ren HTML, CSS och JavaScript. Inga ramverk, inga externa anro
 Startsidan visar de tre översta. Sidan Aktuellt visar alla.
 
 ## Lägga till ett dokument
-1. Lägg filen i en mapp `dokument/` (skapa den) med ett enkelt filnamn utan mellanslag, t.ex. `arsredovisning-2025.pdf`.
-2. Öppna `data/dokument.js` och lägg till en rad:
+1. **Öppna dokument** (stadgar, årsredovisningar): lägg filen i mappen `dokument/` med ett enkelt filnamn utan mellanslag, t.ex. `arsredovisning-2025.pdf`.
+2. **Dokument för medlemmar** (Att vara medlem, Övriga dokument, Nyhetsbrev): lägg filen i mappen `medlem/`, som måste lösenordsskyddas på servern innan något läggs dit. Lägg dem aldrig i ett öppet repo.
+3. Öppna `data/dokument.js` och lägg till en rad:
    `{ titel: "Årsredovisning 2025", grupp: "Årsredovisningar", ar: 2025, fil: "dokument/arsredovisning-2025.pdf" }`
-3. `grupp` ska vara exakt en av: `Årsredovisningar`, `Stadgar`, `Övriga dokument`, `Nyhetsbrev`. `ar` är ett årtal (eller `0`).
-Sök, gruppfilter och årsfilter byggs automatiskt från listan.
+4. `grupp` ska vara exakt en av: `Årsredovisningar`, `Stadgar` (visas på `dokument.html`) eller `Att vara medlem`, `Övriga dokument`, `Nyhetsbrev` (visas på `medlem.html`). `ar` är ett årtal (eller `0`).
+Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och filter byggs automatiskt på `dokument.html`.
 
 ## Inställningar (`data/config.js`)
 - `aptus`: länken till Aptus. Så länge den är `APTUS_LANK` visas knapparna som "saknas".
