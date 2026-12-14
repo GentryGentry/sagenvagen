@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Byt DOMAN.SE mot föreningens riktiga adress (SAKNAS: domän) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://DOMAN.SE/index.html</loc></url>
+<url><loc>https://DOMAN.SE/nyheter.html</loc></url>
+<url><loc>https://DOMAN.SE/boka.html</loc></url>
+<url><loc>https://DOMAN.SE/felanmalan.html</loc></url>
+<url><loc>https://DOMAN.SE/dokument.html</loc></url>
+<url><loc>https://DOMAN.SE/om.html</loc></url>
+<url><loc>https://DOMAN.SE/kontakt.html</loc></url>
+<url><loc>https://DOMAN.SE/medlem.html</loc></url>
+<url><loc>https://DOMAN.SE/utskick.html</loc></url>
+<url><loc>https://DOMAN.SE/maklare.html</loc></url>
+<url><loc>https://DOMAN.SE/boende.html</loc></url>
+</urlset>

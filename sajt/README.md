@@ -1,0 +1,55 @@
+# Brf Sågenvägen – hemsida
+
+Statisk webbplats: ren HTML, CSS och JavaScript. Inga ramverk, inga externa anrop, inga spårare. Typsnitten ligger i mappen `fonts` (SIL Open Font License).
+Öppna `index.html` i en webbläsare för att se sidan, eller lägg hela mappen på en webbserver. E-post och DNS påverkas inte.
+
+## Lägga till en nyhet
+1. Öppna `data/nyheter.js`.
+2. Kopiera en rad i listan och lägg den **överst**. Fyll i:
+   - `id`: kort namn utan mellanslag eller å/ä/ö, t.ex. `stamspolning-2026-11`
+   - `datum`: `ÅÅÅÅ-MM-DD`
+   - `rubrik` och `ingress`: korta texter
+   - `text`: lista med stycken, t.ex. `["Första stycket.", "Andra stycket."]`
+   - `bilaga` (valfri): `{ namn: "Läs mer (PDF)", fil: "dokument/filnamn.pdf" }`, annars `null`
+3. Ta bort raderna som börjar med `[SAKNAS ...]` när riktiga nyheter finns.
+Startsidan visar de tre översta. Sidan Aktuellt visar alla.
+
+## Lägga till ett dokument
+1. **Öppna dokument** (stadgar, årsredovisningar): lägg filen i mappen `dokument/` med ett enkelt filnamn utan mellanslag, t.ex. `arsredovisning-2025.pdf`.
+2. **Dokument för medlemmar** (Att vara medlem, Övriga dokument, Nyhetsbrev): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
+3. Öppna `data/dokument.js` (öppna dokument) eller `medlem/dokument.js` (medlemsdokument, filsökväg relativt `medlem/`) och lägg till en rad:
+   `{ titel: "Årsredovisning 2025", grupp: "Årsredovisningar", ar: 2025, fil: "dokument/arsredovisning-2025.pdf" }`
+4. `grupp` ska vara exakt en av: `Årsredovisningar`, `Stadgar` (visas på `dokument.html`) eller `Att vara medlem`, `Övriga dokument`, `Nyhetsbrev` (visas på `medlem.html`). `ar` är ett årtal (eller `0`).
+Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och filter byggs automatiskt på `dokument.html`.
+
+## Inställningar (`data/config.js`)
+- `aptus`: länken till Aptus. Så länge den är `APTUS_LANK` visas knapparna som "saknas".
+- `felanmalan`: tider, telefon, e-post och jour. `visa: false` döljer alla telefonuppgifter.
+
+## Sidor som tillkommit
+- `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`), `boende.html` (Att bo här: förråd, grovsoprum, P-plats, trädgårdsgruppen). De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
+- `om.html` har orienteringsplanen som originalbild (`img/orienteringsplan.jpg`), med Hemköp-loggan kvar. Det är beställarens beslut, eftersom bilden ser ut så på deras nuvarande sida. Vem som ritat planen är okänt.
+- Dokumentgrupper: `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Övriga dokument`, `Nyhetsbrev`.
+- Foton ligger i `img/`. Rätten att publicera dem är inte bekräftad.
+
+## Märkningar i sidorna
+- `[SAKNAS: ...]` (gul): text eller fil som inte finns än. Skriv aldrig in en gissning.
+- `FRÅGA CARL: ...` (röd): uppgift som måste bekräftas.
+- `INTE KOPPLAD ÄN` (blå): funktion som inte finns (utskick, lösenordsskydd).
+Alla finns samlade på `saknas.html`. Ta bort den sidan och länken i sidfoten före publicering.
+
+## Före publicering
+- **Medlemsdelen är låst först när mappen `medlem/` är skyddad på servern.** Se "Lösenordsskydd" nedan. Utan det är sidan och alla filer öppna för alla med länken.
+- Ta bort raden `<meta name="robots" content="noindex">` i varje sida när sajten ska synas i sökmotorer.
+- `sitemap.xml`: byt `DOMAN.SE` mot föreningens adress.
+- Foton: `img/` innehåller tre foton från skissen (hus-gard, balkonger, fasad). Rätten att publicera dem är inte bekräftad, och fasadfotot har ett vattenmärke. Byt ut dem om Carl inte godkänner.
+- Sidorna fungerar utan inloggning mot tredje part. Anmälan till utskick (`utskick.html`) har inget system bakom sig.
+
+## Lösenordsskydd (beslutat 14 dec: gemensamt lösenord, skydd på servern)
+Allt som är låst ligger i `medlem/`. `medlem.html` är en öppen sida med en knapp dit. Webbläsaren frågar efter användarnamn (`medlem`) och lösenord.
+1. hPanel > Filer > Lösenordsskyddade kataloger > välj `medlem/` > användare `medlem` + lösenord. Alternativt kopiera `medlem/htaccess.example` till `medlem/.htaccess` och skapa `.htpasswd` utanför `public_html`.
+2. Kontrollera i ett privat fönster att `medlem/`, `medlem/index.html` och `medlem/filer/test.pdf` ger lösenordsfråga. Kontrollera att HTTPS är på.
+3. Lägg inga riktiga filer förrän steg 2 är godkänt. Spara original utanför repot (backup hos D&G), eftersom filerna annars bara finns på servern.
+4. Byt lösenord vid årsstämman och när styrelsen byts. Gör det i hPanel. Skicka det nya lösenordet till medlemmarna (t.ex. via Utskick).
+5. Gör inga deployer som skriver över `medlem/` eller `.htaccess`.
+Gränser: ett delat lösenord stoppar utomstående och hyresgäster, inte en medlem som delar vidare. Ingen utloggning. Behövs det, byt till inloggningssida (PHP) senare. Allt ligger redan i `medlem/`, så bytet rör inga andra sidor.

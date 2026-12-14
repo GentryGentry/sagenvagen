@@ -1,0 +1,6 @@
+# Medlemsdelen ligger bara på servern, aldrig i det publika repot.
+medlem/filer/
+medlem/dokument.js
+medlem/.htaccess
+medlem/.htpasswd*
+.htpasswd*
