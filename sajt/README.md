@@ -41,5 +41,5 @@ Alla finns samlade på `saknas.html`. Ta bort den sidan och länken i sidfoten f
 - **Medlemsdelen är inte låst.** Lösenordsrutan på `medlem.html` kontrollerar ingenting. Låsning måste göras på servern (lösenordsskydd för mappen eller sidan hos webbhotellet) innan riktiga medlemsdokument läggs ut. Lägg dem inte i ett öppet GitHub-repo.
 - Ta bort raden `<meta name="robots" content="noindex">` i varje sida när sajten ska synas i sökmotorer.
 - `sitemap.xml`: byt `DOMAN.SE` mot föreningens adress.
-- Foton: lägg dem i `img/` och ersätt platshållarna när föreningen har rätt att publicera dem.
+- Foton: `img/` innehåller tre foton från skissen (hus-gard, balkonger, fasad). Rätten att publicera dem är inte bekräftad, och fasadfotot har ett vattenmärke. Byt ut dem om Carl inte godkänner.
 - Sidorna fungerar utan inloggning mot tredje part. Anmälan till utskick (`utskick.html`) har inget system bakom sig.
