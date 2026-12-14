@@ -1,0 +1,9 @@
+# Lösenordsskydd för medlemsdelen. Kopiera till medlem/.htaccess på servern (inte i repot).
+# Enklast: skydda mappen i hPanel (Lösenordsskyddade kkaloger) så skapas detta åt dig.
+AuthType Basic
+AuthName "Medlemmar Sågenvägen"
+AuthUserFile /SÖKVÄG/UTANFÖR/public_html/.htpasswd-sagenvagen
+Require valid-user
+Options -Indexes
+Header set X-Robots-Tag "noindex, nofollow"
+Header set Cache-Control "private, no-store"
