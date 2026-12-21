@@ -109,6 +109,27 @@
       setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},4000); // säkerhetsnät
     }
   }
+  // Siffror som räknas upp när de kommer i bild. Slutvärdet står redan i HTML, så utan JavaScript syns rätt siffra.
+  var tal=d.querySelectorAll('[data-count],[data-count-sedan]');
+  tal.forEach(function(e){
+    var s=e.getAttribute('data-count-sedan');
+    if(s){e.setAttribute('data-count',String(new Date().getFullYear()-parseInt(s,10)));e.textContent=e.getAttribute('data-count')}
+  });
+  if(tal.length&&!still&&'IntersectionObserver' in window){
+    var kor=function(e){
+      var mal=parseInt(e.getAttribute('data-count'),10),t0=null,ms=1400;
+      if(isNaN(mal))return;
+      var steg=function(t){
+        if(t0===null)t0=t;
+        var p=Math.min((t-t0)/ms,1),v=1-Math.pow(1-p,3);
+        e.textContent=String(Math.round(mal*v));
+        if(p<1)requestAnimationFrame(steg);else e.textContent=String(mal);
+      };
+      e.textContent='0';requestAnimationFrame(steg);
+    };
+    var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){kor(en.target);io2.unobserve(en.target)}})},{threshold:.6});
+    tal.forEach(function(e){io2.observe(e)});
+  }
   // Orienteringsplan: klicka på en rad i teckenförklaringen för att lysa upp platsen
   var plan=d.getElementById('plan'),lg=d.getElementById('planlegend');var ph=d.getElementById('planhint');if(ph&&plan&&lg)ph.hidden=false;
   if(plan&&lg){
