@@ -16,10 +16,10 @@ Startsidan visar de tre översta. Sidan Aktuellt visar alla.
 
 ## Lägga till ett dokument
 1. **Öppna dokument** (stadgar, årsredovisningar): lägg filen i mappen `dokument/` med ett enkelt filnamn utan mellanslag, t.ex. `arsredovisning-2025.pdf`.
-2. **Dokument för medlemmar** (Att vara medlem, Övriga dokument, Nyhetsbrev): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
+2. **Dokument för medlemmar** (Övriga dokument, Nyhetsbrev): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
 3. Öppna `data/dokument.js` (öppna dokument) eller `medlem/dokument.js` (medlemsdokument, filsökväg relativt `medlem/`) och lägg till en rad:
    `{ titel: "Årsredovisning 2025", grupp: "Årsredovisningar", ar: 2025, fil: "dokument/arsredovisning-2025.pdf" }`
-4. `grupp` ska vara exakt en av: `Årsredovisningar`, `Stadgar` (visas på `dokument.html`) eller `Att vara medlem`, `Övriga dokument`, `Nyhetsbrev` (visas på `medlem.html`). `ar` är ett årtal (eller `0`).
+4. `grupp` ska vara exakt en av: `Att vara medlem`, `Årsredovisningar`, `Stadgar` (öppna, visas på `dokument.html`) eller `Övriga dokument`, `Nyhetsbrev` (låsta, visas på `medlem.html`). `ar` är ett årtal (eller `0`).
 Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och filter byggs automatiskt på `dokument.html`.
 
 ## Inställningar (`data/config.js`)
