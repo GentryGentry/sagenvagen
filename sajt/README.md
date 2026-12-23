@@ -28,7 +28,7 @@ Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och f
 
 ## Sidor som tillkommit
 - `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`) . De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
-- `om.html` har orienteringsplanen som redigerbar SVG direkt i sidan (se "Ändra kartan"). Planen är nyritad efter deras originalplan, med Hemköp som text i stället för logga.
+- `om.html` visar orienteringsplanen: originalbilden `img/orienteringsplan.jpg` med SVG-markeringar ovanpå (se "Ändra kartan").
 - Dokumentgrupper: öppna `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Nyhetsbrev`; låsta `Övriga dokument`.
 - Foton ligger i `img/`. Rätten att publicera dem är inte bekräftad.
 
@@ -55,8 +55,8 @@ Allt som är låst ligger i `medlem/`. `medlem.html` är en öppen sida med en k
 Gränser: ett delat lösenord stoppar utomstående och hyresgäster, inte en medlem som delar vidare. Ingen utloggning. Behövs det, byt till inloggningssida (PHP) senare. Allt ligger redan i `medlem/`, så bytet rör inga andra sidor.
 
 ## Ändra kartan
-Orienteringsplanen ligger som SVG i `om.html`, mellan `<svg id="plan"` och `</svg>`. Varje del är en egen grupp med id (`hus-24`, `kallsortering`, `lekplats-2`, `parkering` osv). `data-k` kopplar delen till teckenförklaringen (G, P, K, TS, KG, GS, LEK). Koordinater: 0,0 uppe till vänster, bredd 616, höjd 777.
-- Flytta eller ta bort en symbol: ändra `x`/`y` eller `transform="translate(x y)"` på gruppen, eller radera gruppen.
-- Ny teckenförklaringsrad: lägg till en `<li data-k="NY">` i `#planlegend` och sätt `data-k="NY"` på de delar som ska lysa upp.
-- Teckenförklaringen finns bara som lista bredvid kartan, inte i själva bilden.
-- En fristående kopia för ritprogram (Inkscape, Figma) finns i projektmappen. Håll den och sidan lika.
+Kartan är originalbilden `img/orienteringsplan.jpg` (bearbetad: utan teckenförklaring, utan lekplatsen ovanför hus 32, KG i stället för FL) med SVG ovanpå i `om.html`, mellan `<svg id="plan"` och `</svg>`. Koordinater: 0,0 uppe till vänster, bredd 616, höjd 810.
+- Ändra själva kartan (hus, vägar, symboler): redigera bilden i ett ritprogram och byt filen. Behåll måtten 616 x 810, annars hamnar markeringarna fel.
+- `KG`-texten (`#kg-text`) och markeringsringarna (`.mk`, i `#markeringar`) är SVG. Ringarna visas när man trycker på en rad i teckenförklaringen. `data-k` kopplar ringen till raden (G, P, K, TS, KG, GS, LEK). Flytta en ring genom att ändra `cx`/`cy` eller `x`/`y`.
+- Ny teckenförklaringsrad: lägg till en `<li data-k="NY">` i `#planlegend` och en ring med `data-k="NY"`.
+- Teckenförklaringen finns bara som lista bredvid kartan, inte i bilden.
