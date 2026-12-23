@@ -178,3 +178,5 @@ nav .undermeny a:hover{background:#fff;border-color:transparent;text-decoration:
  nav .undermeny a{font-size:17px;padding:12px 4px;border-bottom:1px solid var(--line)}
 }
 nav .har-undermeny:has(.undermeny [aria-current=page])>a{border-color:var(--ochre)}
+
+.brand img{display:block;height:54px;width:auto}@media (max-width:520px){.brand img{height:38px}}
