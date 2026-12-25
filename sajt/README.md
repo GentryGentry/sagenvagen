@@ -19,7 +19,7 @@ Startsidan visar de tre översta. Sidan Aktuellt visar alla.
 2. **Dokument för medlemmar** (Övriga dokument): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
 3. Öppna `data/dokument.js` (öppna dokument) eller `medlem/dokument.js` (medlemsdokument, filsökväg relativt `medlem/`) och lägg till en rad:
    `{ titel: "Årsredovisning 2025", grupp: "Årsredovisningar", ar: 2025, fil: "dokument/arsredovisning-2025.pdf" }`
-4. `grupp` ska vara exakt en av: `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Nyhetsbrev` (öppna, visas på `dokument.html`) eller `Övriga dokument` (låsta, visas på `medlem.html`). `ar` är ett årtal (eller `0`).
+4. `grupp` ska vara exakt en av: `Att vara medlem`, `Årsredovisningar`, `Stadgar` (öppna, visas på `dokument.html`) eller `Nyhetsbrev` och `Övriga dokument` (låsta, visas på `medlem.html`). `ar` är ett årtal (eller `0`).
 Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och filter byggs automatiskt på `dokument.html`.
 
 ## Inställningar (`data/config.js`)
@@ -29,7 +29,7 @@ Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och f
 ## Sidor som tillkommit
 - `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`) . De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
 - `om.html` har orienteringsplanen som redigerbar SVG direkt i sidan (se "Ändra kartan"). Planen är nyritad efter deras originalplan, med Hemköp som text i stället för logga.
-- Dokumentgrupper: öppna `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Nyhetsbrev`; låsta `Övriga dokument`.
+- Dokumentgrupper: öppna `Att vara medlem`, `Årsredovisningar`, `Stadgar`; låsta `Nyhetsbrev`, `Övriga dokument`.
 - Foton ligger i `img/`. Rätten att publicera dem är inte bekräftad.
 
 ## Märkningar i sidorna
