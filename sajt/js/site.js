@@ -130,20 +130,20 @@
     var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){kor(en.target);io2.unobserve(en.target)}})},{threshold:.6});
     tal.forEach(function(e){io2.observe(e)});
   }
-  // Orienteringsplan: klicka på en rad i teckenförklaringen för att lysa upp platsen
-  var plan=d.getElementById('plan'),lg=d.getElementById('planlegend');var ph=d.getElementById('planhint');if(ph&&plan&&lg)ph.hidden=false;
-  if(plan&&lg){
-    var btns=[];
-    lg.querySelectorAll('li[data-k]').forEach(function(li){
-      var b=d.createElement('button');b.type='button';b.className='lg';b.setAttribute('aria-pressed','false');b.setAttribute('data-k',li.getAttribute('data-k'));
-      while(li.firstChild)b.appendChild(li.firstChild);li.appendChild(b);btns.push(b);
-      b.addEventListener('click',function(){
-        var on=b.getAttribute('aria-pressed')!=='true';
-        btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+  // Orienteringsplan: tryck på en rad i teckenförklaringen (i bilden) för att lysa upp platsen
+  var plan=d.getElementById('plan');var ph=d.getElementById('planhint');if(ph&&plan)ph.hidden=false;
+  if(plan){
+    var legs=[].slice.call(plan.querySelectorAll('.leg'));
+    legs.forEach(function(g){
+      function toggla(){
+        var on=g.getAttribute('aria-pressed')!=='true';
+        legs.forEach(function(x){x.setAttribute('aria-pressed','false')});
         plan.querySelectorAll('.hl').forEach(function(x){x.classList.remove('hl')});
         plan.classList.toggle('dim',on);
-        if(on){b.setAttribute('aria-pressed','true');plan.querySelectorAll('[data-k~="'+b.getAttribute('data-k')+'"]').forEach(function(x){x.classList.add('hl')})}
-      });
+        if(on){g.setAttribute('aria-pressed','true');plan.querySelectorAll('[data-k~="'+g.getAttribute('data-k')+'"]').forEach(function(x){x.classList.add('hl')})}
+      }
+      g.addEventListener('click',toggla);
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggla()}});
     });
   }
 })();

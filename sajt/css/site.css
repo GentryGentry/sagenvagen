@@ -143,11 +143,11 @@ nav a.cta:hover{background:#2b2e32;color:#fff}
 .price dt{font-weight:600}.price dd{margin:0;font:600 26px/1 "Familjen Grotesk",sans-serif;white-space:nowrap}
 .price{max-width:620px}
 /* orienteringsplan */
-.planwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start}
+.planwrap{max-width:616px}
 .plan{width:100%;max-width:616px;height:auto;display:block;background:#fff;border:1px solid var(--line)}
-.plan [data-k]{transition:opacity .25s}
-.plan.dim [data-k]:not(.hl){opacity:.28}
-.plan .hl{filter:drop-shadow(0 0 3px #D9902C)}
+#dimmer{opacity:0;transition:opacity .25s;pointer-events:none}.plan .leg{cursor:pointer;outline:none}.plan .leg .hit{fill:transparent}.plan .leg .ring{fill:none;stroke:#D9902C;stroke-width:3;opacity:0}.plan .leg.hl .ring,.plan .leg:focus-visible .ring{opacity:1}.plan .mk{opacity:0;transition:opacity .25s;pointer-events:none}
+.plan.dim #dimmer{opacity:.55}
+.plan.dim .mk.hl{opacity:1}
 .legend{list-style:none;margin:0 0 16px;padding:0}
 .legend li{border-top:1px solid var(--line)}
 .legend .lg{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;font:500 18px/1.3 "Hanken Grotesk",sans-serif;color:var(--ink);padding:10px 4px;min-height:48px;cursor:pointer}
