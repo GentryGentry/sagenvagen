@@ -16,10 +16,10 @@ Startsidan visar de tre översta. Sidan Aktuellt visar alla.
 
 ## Lägga till ett dokument
 1. **Öppna dokument** (stadgar, årsredovisningar): lägg filen i mappen `dokument/` med ett enkelt filnamn utan mellanslag, t.ex. `arsredovisning-2025.pdf`.
-2. **Dokument för medlemmar** (Övriga dokument, Nyhetsbrev): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
+2. **Dokument för medlemmar** (Övriga dokument): lägg filen i `medlem/filer/` direkt på servern (hPanel eller SFTP), aldrig via git. Lista den i `medlem/dokument.js` (kopiera `medlem/dokument.example.js` första gången). Båda är ignorerade av git. Mappen `medlem/` måste vara lösenordsskyddad innan något läggs dit, se "Lösenordsskydd".
 3. Öppna `data/dokument.js` (öppna dokument) eller `medlem/dokument.js` (medlemsdokument, filsökväg relativt `medlem/`) och lägg till en rad:
    `{ titel: "Årsredovisning 2025", grupp: "Årsredovisningar", ar: 2025, fil: "dokument/arsredovisning-2025.pdf" }`
-4. `grupp` ska vara exakt en av: `Att vara medlem`, `Årsredovisningar`, `Stadgar` (öppna, visas på `dokument.html`) eller `Övriga dokument`, `Nyhetsbrev` (låsta, visas på `medlem.html`). `ar` är ett årtal (eller `0`).
+4. `grupp` ska vara exakt en av: `Att vara medlem`, `Årsredovisningar`, `Stadgar` (öppna, visas på `dokument.html`) eller `Nyhetsbrev` och `Övriga dokument` (låsta, visas på `medlem.html`). `ar` är ett årtal (eller `0`).
 Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och filter byggs automatiskt på `dokument.html`.
 
 ## Inställningar (`data/config.js`)
@@ -27,9 +27,9 @@ Vilka grupper en sida visar styrs av `data-grupper` på `#dok-lista`. Sök och f
 - `felanmalan`: tider, telefon, e-post och jour. `visa: false` döljer alla telefonuppgifter.
 
 ## Sidor som tillkommit
-- `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`), `boende.html` (Att bo här: förråd, grovsoprum, P-plats, trädgårdsgruppen). De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
-- `om.html` har orienteringsplanen som originalbild (`img/orienteringsplan.jpg`), med Hemköp-loggan kvar. Det är beställarens beslut, eftersom bilden ser ut så på deras nuvarande sida. Vem som ritat planen är okänt.
-- Dokumentgrupper: `Att vara medlem`, `Årsredovisningar`, `Stadgar`, `Övriga dokument`, `Nyhetsbrev`.
+- `maklare.html` (information för mäklare, nästan helt `[SAKNAS]`) . De ligger i sidfoten och i `om.html`, inte i huvudmenyn.
+- `om.html` har orienteringsplanen som redigerbar SVG direkt i sidan (se "Ändra kartan"). Planen är nyritad efter deras originalplan, med Hemköp som text i stället för logga.
+- Dokumentgrupper: öppna `Att vara medlem`, `Årsredovisningar`, `Stadgar`; låsta `Nyhetsbrev`, `Övriga dokument`.
 - Foton ligger i `img/`. Rätten att publicera dem är inte bekräftad.
 
 ## Märkningar i sidorna
@@ -53,3 +53,10 @@ Allt som är låst ligger i `medlem/`. `medlem.html` är en öppen sida med en k
 4. Byt lösenord vid årsstämman och när styrelsen byts. Gör det i hPanel. Skicka det nya lösenordet till medlemmarna (t.ex. via Utskick).
 5. Gör inga deployer som skriver över `medlem/` eller `.htaccess`.
 Gränser: ett delat lösenord stoppar utomstående och hyresgäster, inte en medlem som delar vidare. Ingen utloggning. Behövs det, byt till inloggningssida (PHP) senare. Allt ligger redan i `medlem/`, så bytet rör inga andra sidor.
+
+## Ändra kartan
+Orienteringsplanen ligger som SVG i `om.html`, mellan `<svg id="plan"` och `</svg>`. Varje del är en egen grupp med id (`hus-24`, `kallsortering`, `lekplats-2`, `parkering` osv). `data-k` kopplar delen till teckenförklaringen (G, P, K, TS, KG, GS, LEK). Koordinater: 0,0 uppe till vänster, bredd 616, höjd 777.
+- Flytta eller ta bort en symbol: ändra `x`/`y` eller `transform="translate(x y)"` på gruppen, eller radera gruppen.
+- Ny teckenförklaringsrad: lägg till en `<li data-k="NY">` i `#planlegend` och sätt `data-k="NY"` på de delar som ska lysa upp.
+- Teckenförklaringen finns bara som lista bredvid kartan, inte i själva bilden.
+- En fristående kopia för ritprogram (Inkscape, Figma) finns i projektmappen. Håll den och sidan lika.
